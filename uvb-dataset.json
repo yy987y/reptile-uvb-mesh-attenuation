@@ -1,0 +1,542 @@
+{
+  "_meta": {
+    "title": "Reptile UVB Mesh Screen Attenuation & Ferguson Zone Dataset",
+    "toolUrl": "https://terrariumcalc.com/tools/uvb-distance/",
+    "heatLampToolUrl": "https://terrariumcalc.com/tools/heat-lamp-wattage/",
+    "enclosureToolUrl": "https://terrariumcalc.com/tools/enclosure-size/",
+    "license": "MIT",
+    "updated": "2026-12-07",
+    "notes": "Log-log interpolation between published Solarmeter 6.5 distances (never extrapolated). Zoo Med bands scale by sqrt(transmission)."
+  },
+  "meshTiers": [
+    {
+      "id": "none",
+      "blockPct": 0,
+      "transmission": 1,
+      "label": "Interior Mount — No Mesh / Bare (0% Block)"
+    },
+    {
+      "id": "lampguardpro",
+      "blockPct": 15,
+      "transmission": 0.85,
+      "label": "Arcadia LampGuardPro / 1/2-in Guard (~15% Block)"
+    },
+    {
+      "id": "hardware-cloth",
+      "blockPct": 25,
+      "transmission": 0.75,
+      "label": "1/4-in (6.4 mm) Wire Hardware Cloth (~25% Block)"
+    },
+    {
+      "id": "exoterra-zoomed",
+      "blockPct": 35,
+      "transmission": 0.65,
+      "label": "Exo Terra / Zoo Med / Zen Meridian (~35% Block)"
+    },
+    {
+      "id": "zen-dubia",
+      "blockPct": 45,
+      "transmission": 0.55,
+      "label": "Dubia.com / Legacy Zen / Repti Zoo (~45% Block)"
+    },
+    {
+      "id": "dense-metal",
+      "blockPct": 60,
+      "transmission": 0.4,
+      "label": "Dense Punched Metal / Fine Screen (~60% Block)"
+    }
+  ],
+  "zones": [
+    {
+      "id": 1,
+      "min": 0.4,
+      "max": 0.7,
+      "name": "Zone 1",
+      "who": "Shade dwellers and crepuscular species"
+    },
+    {
+      "id": 2,
+      "min": 0.7,
+      "max": 1,
+      "name": "Zone 2",
+      "who": "Mostly partial sun, occasional full sun"
+    },
+    {
+      "id": 3,
+      "min": 3,
+      "max": 4.5,
+      "name": "Zone 3",
+      "who": "Open or partial sun baskers (basking spot UVI)"
+    },
+    {
+      "id": 4,
+      "min": 4.5,
+      "max": 6,
+      "name": "Zone 4",
+      "who": "Mid-day open sun baskers (basking spot UVI)"
+    }
+  ],
+  "speciesZones": [
+    {
+      "slug": "hognose-snake",
+      "commonName": "Western Hognose Snake",
+      "scientificName": "Heterodon nasicus",
+      "uvbZone": "Ferguson zone 2",
+      "uvbZoneIds": [
+        2
+      ]
+    },
+    {
+      "slug": "kingsnake",
+      "commonName": "California Kingsnake",
+      "scientificName": "Lampropeltis californiae",
+      "uvbZone": "Ferguson zone 1-2",
+      "uvbZoneIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "milk-snake",
+      "commonName": "Milk Snake",
+      "scientificName": "Lampropeltis triangulum",
+      "uvbZone": "Ferguson zone 1",
+      "uvbZoneIds": [
+        1
+      ]
+    },
+    {
+      "slug": "corn-snake",
+      "commonName": "Corn Snake",
+      "scientificName": "Pantherophis guttatus",
+      "uvbZone": "Ferguson zone 1-2",
+      "uvbZoneIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "ball-python",
+      "commonName": "Ball Python",
+      "scientificName": "Python regius",
+      "uvbZone": "Ferguson zone 2",
+      "uvbZoneIds": [
+        2
+      ]
+    },
+    {
+      "slug": "bearded-dragon",
+      "commonName": "Bearded Dragon",
+      "scientificName": "Pogona vitticeps",
+      "uvbZone": "Ferguson zone 3-4",
+      "uvbZoneIds": [
+        3,
+        4
+      ]
+    },
+    {
+      "slug": "leopard-gecko",
+      "commonName": "Leopard Gecko",
+      "scientificName": "Eublepharis macularius",
+      "uvbZone": "Ferguson zone 1",
+      "uvbZoneIds": [
+        1
+      ]
+    },
+    {
+      "slug": "crested-gecko",
+      "commonName": "Crested Gecko",
+      "scientificName": "Correlophus ciliatus",
+      "uvbZone": "Ferguson zone 1",
+      "uvbZoneIds": [
+        1
+      ]
+    }
+  ],
+  "lamps": [
+    {
+      "id": "arcadia-shadedwellerpro-7",
+      "brand": "Arcadia",
+      "label": "ShadeDwellerPro 7% (8 W, 12.5 in)",
+      "short": "ShadeDwellerPro 7%",
+      "kind": "curve",
+      "minCm": 25,
+      "maxCm": 45,
+      "points": [
+        {
+          "cm": 25,
+          "uvi": 0.8
+        },
+        {
+          "cm": 30,
+          "uvi": 0.65
+        },
+        {
+          "cm": 37.5,
+          "uvi": 0.45
+        },
+        {
+          "cm": 45,
+          "uvi": 0.3
+        }
+      ],
+      "note": "T5 with reflector, no mesh. Arcadia publishes a 25 cm minimum.",
+      "source": "arcadia-shadedwellerpro"
+    },
+    {
+      "id": "arcadia-prot5-6",
+      "brand": "Arcadia",
+      "label": "ProT5 6% Forest",
+      "short": "ProT5 6%",
+      "kind": "curve",
+      "minCm": 30,
+      "maxCm": 60,
+      "points": [
+        {
+          "cm": 30,
+          "uvi": 4.5
+        },
+        {
+          "cm": 38,
+          "uvi": 3.6
+        },
+        {
+          "cm": 50,
+          "uvi": 2.5
+        },
+        {
+          "cm": 60,
+          "uvi": 1.2
+        }
+      ],
+      "note": "T5 with reflector, no mesh. Arcadia publishes values from 30 to 60 cm.",
+      "source": "arcadia-prot5"
+    },
+    {
+      "id": "arcadia-prot5-12",
+      "brand": "Arcadia",
+      "label": "ProT5 12% Desert",
+      "short": "ProT5 12%",
+      "kind": "curve",
+      "minCm": 30,
+      "maxCm": 60,
+      "points": [
+        {
+          "cm": 30,
+          "uvi": 8.5
+        },
+        {
+          "cm": 38,
+          "uvi": 6.5
+        },
+        {
+          "cm": 50,
+          "uvi": 3.8
+        },
+        {
+          "cm": 60,
+          "uvi": 2.4
+        }
+      ],
+      "note": "T5 with reflector, no mesh. Arcadia publishes values from 30 to 60 cm.",
+      "source": "arcadia-prot5"
+    },
+    {
+      "id": "arcadia-prot5-14",
+      "brand": "Arcadia",
+      "label": "ProT5 14% Dragon",
+      "short": "ProT5 14%",
+      "kind": "curve",
+      "minCm": 30,
+      "maxCm": 60,
+      "points": [
+        {
+          "cm": 30,
+          "uvi": 10.5
+        },
+        {
+          "cm": 38,
+          "uvi": 7
+        },
+        {
+          "cm": 50,
+          "uvi": 4.6
+        },
+        {
+          "cm": 60,
+          "uvi": 3.2
+        }
+      ],
+      "note": "T5 with reflector, no mesh. Arcadia publishes values from 30 to 60 cm.",
+      "source": "arcadia-prot5"
+    },
+    {
+      "id": "zoomed-5-lf70",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 5.0, 14 in hood (12 in lamp)",
+      "short": "ReptiSun 5.0, 14 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          22,
+          24
+        ],
+        "2": [
+          18,
+          22
+        ],
+        "3": [
+          10,
+          18
+        ],
+        "4": [
+          4,
+          10
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-70, 5.0 lamp, no mesh.",
+      "source": "zoomed-5"
+    },
+    {
+      "id": "zoomed-5-lf7172",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 5.0, 24 or 30 in hood (22 in lamp)",
+      "short": "ReptiSun 5.0, 24/30 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          24,
+          32
+        ],
+        "2": [
+          19,
+          24
+        ],
+        "3": [
+          11,
+          19
+        ],
+        "4": [
+          4,
+          10
+        ]
+      },
+      "note": "Zoo Med UVI distance charts LF-71 and LF-72, 5.0 lamp, no mesh.",
+      "source": "zoomed-5"
+    },
+    {
+      "id": "zoomed-5-lf73",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 5.0, 36 in hood (34 in lamp)",
+      "short": "ReptiSun 5.0, 36 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          28,
+          35
+        ],
+        "2": [
+          22,
+          28
+        ],
+        "3": [
+          11,
+          22
+        ],
+        "4": [
+          5,
+          11
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-73, 5.0 lamp, no mesh.",
+      "source": "zoomed-5"
+    },
+    {
+      "id": "zoomed-5-lf74",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 5.0, 48 in hood (46 in lamp)",
+      "short": "ReptiSun 5.0, 48 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          32,
+          40
+        ],
+        "2": [
+          27,
+          32
+        ],
+        "3": [
+          13,
+          27
+        ],
+        "4": [
+          5,
+          13
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-74, 5.0 lamp, no mesh.",
+      "source": "zoomed-5"
+    },
+    {
+      "id": "zoomed-10-lf75",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 10.0, 14 in hood (12 in lamp)",
+      "short": "ReptiSun 10.0, 14 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          29,
+          36
+        ],
+        "2": [
+          24,
+          29
+        ],
+        "3": [
+          14,
+          24
+        ],
+        "4": [
+          8,
+          14
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-75, 10.0 lamp, no mesh.",
+      "source": "zoomed-10"
+    },
+    {
+      "id": "zoomed-10-lf7677",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 10.0, 24 or 30 in hood (22 in lamp)",
+      "short": "ReptiSun 10.0, 24/30 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          36,
+          38
+        ],
+        "2": [
+          31,
+          36
+        ],
+        "3": [
+          19,
+          31
+        ],
+        "4": [
+          10,
+          19
+        ]
+      },
+      "note": "Zoo Med UVI distance charts LF-76 and LF-77, 10.0 lamp, no mesh.",
+      "source": "zoomed-10"
+    },
+    {
+      "id": "zoomed-10-lf78",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 10.0, 36 in hood (34 in lamp)",
+      "short": "ReptiSun 10.0, 36 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          50,
+          62
+        ],
+        "2": [
+          42,
+          50
+        ],
+        "3": [
+          26,
+          42
+        ],
+        "4": [
+          14,
+          26
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-78, 10.0 lamp, no mesh.",
+      "source": "zoomed-10"
+    },
+    {
+      "id": "zoomed-10-lf79",
+      "brand": "Zoo Med",
+      "label": "ReptiSun T5 HO 10.0, 48 in hood (46 in lamp)",
+      "short": "ReptiSun 10.0, 48 in",
+      "kind": "bands",
+      "unit": "in",
+      "bands": {
+        "1": [
+          61,
+          70
+        ],
+        "2": [
+          50,
+          61
+        ],
+        "3": [
+          29,
+          50
+        ],
+        "4": [
+          14,
+          29
+        ]
+      },
+      "note": "Zoo Med UVI distance chart LF-79, 10.0 lamp, no mesh.",
+      "source": "zoomed-10"
+    }
+  ],
+  "sources": [
+    {
+      "id": "baines-2016",
+      "label": "Baines F.M. et al. (2016). How much UVB does my reptile need? The UV-Tool. Journal of Zoo and Aquarium Research 4(1).",
+      "url": "https://jzar.org/jzar/article/view/150",
+      "used_for": "Ferguson zones and their UVI ranges; species zone assignments"
+    },
+    {
+      "id": "arcadia-prot5",
+      "label": "Arcadia Reptile. ProT5 kit page: UVI at 30, 38, 50 and 60 cm for the 6%, 12% and 14% lamps, measured with a Solarmeter 6.5.",
+      "url": "https://arcadiareptile.com/lighting/prot5/",
+      "used_for": "ProT5 UVI curves"
+    },
+    {
+      "id": "arcadia-shadedwellerpro",
+      "label": "Arcadia Reptile. ShadeDwellerPro page: UVI at 25, 30, 37.5 and 45 cm; states a stainless steel mesh can reduce UVI by 30%+.",
+      "url": "https://arcadiareptile.com/shadedweller/shadedwellerpro/",
+      "used_for": "ShadeDwellerPro UVI curve and the mesh factor"
+    },
+    {
+      "id": "zoomed-5",
+      "label": "Zoo Med Laboratories. ReptiSun T5 HO Terrarium Hood with 5.0 bulb: UVI distance charts LF-70 to LF-74.",
+      "url": "https://zoomed.com/reptisun-t5-ho-terrarium-hood/",
+      "used_for": "ReptiSun 5.0 distance bands"
+    },
+    {
+      "id": "zoomed-10",
+      "label": "Zoo Med Laboratories. ReptiSun T5 HO Terrarium Hood with 10.0 bulb: UVI distance charts LF-75 to LF-79.",
+      "url": "https://zoomed.com/reptisun-t5-ho-terrarium-hood-with-10-0-bulb/",
+      "used_for": "ReptiSun 10.0 distance bands"
+    },
+    {
+      "id": "zoomed-education",
+      "label": "Zoo Med Laboratories. Lighting and UVB education: a screen mesh between lamp and basking site reduces UVB, and the amount varies with the mesh.",
+      "url": "https://zoomed.com/lighting-uvb-education-additional-information/",
+      "used_for": "Mesh caveat"
+    },
+    {
+      "id": "reptilecentre",
+      "label": "Reptile Centre. Which Ferguson zone is my reptile in? Species list following the Ferguson/BIAZA zones.",
+      "url": "https://www.reptilecentre.com/blogs/reptile-blog/which-ferguson-zone-is-my-reptile-in",
+      "used_for": "California kingsnake only; the UV-Tool table has no Lampropeltis californiae row"
+    }
+  ]
+}
